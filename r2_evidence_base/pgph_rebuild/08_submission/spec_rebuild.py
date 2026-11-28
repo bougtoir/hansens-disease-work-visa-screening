@@ -144,7 +144,7 @@ def build(N=None):
         assert any(isinstance(t, str) and new in t for _, _, t in S[k]), (k, old)
     _sub(23, "; S3 Appendix cross-references this database with the findings of this review", "")
     _sub(35, "The protocol was not registered.", "The protocol was not registered. The completed PRISMA-ScR checklist is provided in S1 Checklist.")
-    S[55] = S[55] + [("+", NB, "Jurisdiction-level classifications, criterion types, consequences, treatment-status rules and source identifiers for all " + str(T) + " jurisdictions are provided in S2 Appendix. Jurisdictions naming Hansen’s disease were cross-referenced with the ILEP database of discriminatory laws [@ilep] (S3 Appendix).")]
+    S[55] = S[55] + [("+", NB, "Jurisdiction-level classifications and source tiers for all " + str(T) + " jurisdictions, and the criterion types, evidence identifiers, consequence coding and treatment-status rules for the jurisdictions naming Hansen’s disease, are provided in S2 Appendix. Jurisdictions naming Hansen’s disease were cross-referenced with the ILEP database of discriminatory laws [@ilep] (S3 Appendix).")]
     S[176] = S[176] + [("+", H1, "Supporting information"),
         ("+", NB, "S1 Checklist. PRISMA-ScR checklist."),
         ("+", NB, "S2 Appendix. Jurisdiction-level data for all " + str(T) + " jurisdictions (with S2 Jurisdiction Data, CSV)."),

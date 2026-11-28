@@ -81,4 +81,12 @@ if (out / "PGPH_R2_cleaned.docx").exists():
     for f in ("PGPH_R2_Response_to_Reviewers.docx", "PGPH_R2_Cover_Letter.docx"):
         check(f"{nrx} versioned corrections in {nj} jurisdictions" in T(f), f"{f} states {nrx} corrections in {nj} jurisdictions")
     check("Zimbabwe’s consequences were not counted" in C and "October 2016 version of the Ministry of Health" in C, "manuscript carries ZWE and BRN qualifications")
+s2 = out / "supplements/PGPH_R2_S2_Appendix_Jurisdiction_Data.docx"
+if s2.exists():  # Table S2d must reproduce the rectified provision-level coding
+    from docx import Document
+    tb = [t for t in Document(s2).tables if t.rows[0].cells[0].text == "Jurisdiction" and t.rows[0].cells[1].text == "Mechanism"]
+    check(len(tb) == 1, "S2 Appendix contains Table S2d (legal consequence coding)")
+    if tb:
+        got = {r.cells[0].text: [c.text for c in r.cells[3:3 + len(F)]] for r in tb[0].rows[1:]}
+        check(got == {name[j]: [exp.at[j, k] for k in F] for j in exp.index}, "Table S2d = rectified coding for all HD-named jurisdictions")
 print(f"\n{'ALL PASS' if not fails else str(len(fails)) + ' FAILURES'}"); sys.exit(1 if fails else 0)
