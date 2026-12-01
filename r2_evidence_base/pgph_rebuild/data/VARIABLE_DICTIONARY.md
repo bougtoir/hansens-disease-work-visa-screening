@@ -41,6 +41,8 @@
 - safeguard: explicit_available / explicit_unavailable / no_statement_located / unknown
 - confidence: high / medium / low
 - criterion_type: diagnostic / behavioral / administrative_test
+  - Each evidence row has exactly one criterion_type; the three values partition the evidence rows. Adjudication overrides (05_analysis/ADJUDICATION_OVERRIDES.csv) must use these exact values; the build stops on any other value.
+- applicable_to_pathway (EVIDENCE_ROWS_ADJUDICATED.csv only): yes / no. Rows set to no by documented adjudication remain in the evidence-row total and are excluded from jurisdiction-level counts.
 - provenance_class: historical_unverified / recovered_historical / new_collected / independently_verified / unresolved
 - risk_status: explicit_post_treatment_exclusion / no_treatment_distinction_named_condition / treatment_distinction_exempts_or_conditional / not_applicable_hd_not_named / cannot_determine
 - condition_code: HD / TB / HIV / SYPH / STI_OTHER / HBV / HCV / MENTAL / SUBST_DEP / DRUG_TEST / ALCOHOL / MALARIA / FILARIASIS / OTHER_NAMED / GENERIC_FITNESS

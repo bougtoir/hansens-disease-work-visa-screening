@@ -44,6 +44,8 @@ ev = T["EVIDENCE_ROWS"].copy(); ev["applicable_to_pathway"] = "yes"
 ov = pd.read_csv(RB / "05_analysis/ADJUDICATION_OVERRIDES.csv", dtype=str)
 assert set(ov.evidence_id) <= set(ev.evidence_id), "override for unknown evidence_id"
 for r in ov.itertuples(): ev.loc[ev.evidence_id == r.evidence_id, r.field] = r.value
+bad = {f: sorted(set(ev[f]) - set(S.ENUMS[f])) for f in S.EVIDENCE_ROWS if f in S.ENUMS and set(ev[f]) - set(S.ENUMS[f])}
+assert not bad, f"adjudicated evidence rows contain values outside the schema enums: {bad}"
 ev.to_csv(M / "EVIDENCE_ROWS_ADJUDICATED.csv", index=False)
 named = ev[(ev.explicit_named == "yes") & (ev.applicable_to_pathway == "yes")]
 B = d[d.dss_status == "documented_positive"].index

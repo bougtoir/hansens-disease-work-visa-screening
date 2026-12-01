@@ -67,6 +67,25 @@ try:
                 check(any(p.startswith(lab) for p in r[3].split("; ")) == (j in dl(exp, k)), f"Table 1 {name[j]} {k} = rectified")
 except Exception as e:
     check(False, f"Table 1 generator check raised {e!r}")
+
+# 5. Evidence-row criterion types must partition the evidence rows using the schema vocabulary only.
+sys.path.insert(0, str(RB / "data")); import schema as SCH
+def partition_errors(types, ids, enum):
+    """Return reconciliation errors for a criterion-type column; empty list when the counts partition the rows."""
+    vc = pd.Series(list(types)).value_counts().to_dict(); e = []
+    if set(vc) - set(enum): e.append(f"values outside enum: {sorted(set(vc) - set(enum))}")
+    if sum(vc.get(k, 0) for k in enum) != len(types): e.append(f"enum counts sum to {sum(vc.get(k, 0) for k in enum)}, rows = {len(types)}")
+    if len(set(ids)) != len(ids): e.append("duplicate evidence IDs")
+    return e
+EN = SCH.ENUMS["criterion_type"]
+check(partition_errors(["diagnostic", "behavioral", "administrative_test"], ["a", "b", "c"], EN) == [], "synthetic: valid criterion types reconcile")
+check(len(partition_errors(["diagnostic", "administrative-test", "administrative_test"], ["a", "b", "c"], EN)) == 2, "synthetic: hyphen variant is detected (outside enum; sum != total)")
+check(len(partition_errors(["diagnostic", ""], ["a", "a"], EN)) == 3, "synthetic: blank type and duplicate ID are detected")
+evr = pd.read_csv(RB / "04_validated_master/EVIDENCE_ROWS_ADJUDICATED.csv", dtype=str, keep_default_na=False)
+check(partition_errors(evr.criterion_type, evr.evidence_id, EN) == [], f"adjudicated evidence rows: criterion types partition all {len(evr)} rows")
+check(N["search"]["evidence_rows"] == len(evr) and N["search"]["criterion"] == evr.criterion_type.value_counts().to_dict() and sum(N["search"]["criterion"].values()) == len(evr),
+      "rebuild_numbers criterion counts = evidence rows and sum to the total")
+check(N["search"]["evidence_rows_excluded"] == int((evr.applicable_to_pathway == "no").sum()), "rebuild_numbers excluded-row count = adjudicated exclusions")
 out = RB / "08_submission/out"
 if (out / "PGPH_R2_cleaned.docx").exists():
     from docx import Document
@@ -80,6 +99,9 @@ if (out / "PGPH_R2_cleaned.docx").exists():
     nrx, nj = len(rx), rx.jurisdiction_id.nunique()
     for f in ("PGPH_R2_Response_to_Reviewers.docx", "PGPH_R2_Cover_Letter.docx"):
         check(f"{nrx} versioned corrections in {nj} jurisdictions" in T(f), f"{f} states {nrx} corrections in {nj} jurisdictions")
+    er = re.search(r"We extracted (\d+) evidence rows \((\d+) diagnostic, (\d+) administrative-test and (\d+) behavioural criteria\), of which (\d+) were excluded", C)
+    check(er is not None and int(er[1]) == len(evr) == sum(int(x) for x in er.groups()[1:4]) and int(er[5]) == int((evr.applicable_to_pathway == "no").sum()),
+          "manuscript evidence-row total equals the sum of its criterion-type counts and the data")
     check("Zimbabwe’s consequences were not counted" in C and "October 2016 version of the Ministry of Health" in C, "manuscript carries ZWE and BRN qualifications")
 s2 = out / "supplements/PGPH_R2_S2_Appendix_Jurisdiction_Data.docx"
 if s2.exists():  # Table S2d must reproduce the rectified provision-level coding

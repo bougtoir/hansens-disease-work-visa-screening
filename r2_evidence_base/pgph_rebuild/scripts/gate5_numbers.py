@@ -58,8 +58,9 @@ out = dict(N=N, frame=d.frame_status.value_counts().to_dict(), categories=cat, p
            region=reg.to_dict("index"), batch=sub.to_dict("index"),
            search=dict(queries=len(sl), stage=stage, opened_full_text=int((sl.opened_full_text == "yes").sum()), sources=len(sr),
                        sources_saved=C["sources_saved_locally"], sources_english=lang_en, sources_other=len(sr) - lang_en, evidence_rows=len(ev),
-                       criterion=ev.criterion_type.value_counts().to_dict(), provenance=ev.provenance_class.value_counts().to_dict()),
+                       criterion=ev.criterion_type.value_counts().to_dict(), evidence_rows_excluded=int((ev.applicable_to_pathway == "no").sum()), provenance=ev.provenance_class.value_counts().to_dict()),
            validation=dict(items=len(va), agree=int((va.agree == "yes").sum()), disagreements=va[va.agree != "yes"][["jurisdiction_id", "item_type", "resolution"]].to_dict("records")),
            targeted_checks=tc[["check_id", "status"]].to_dict("records"), burden=burden)
+assert sum(out["search"]["criterion"].values()) == len(ev) == ev.evidence_id.nunique(), "criterion-type counts do not partition the evidence rows"
 json.dump(out, open(R / "rebuild_numbers.json", "w"), indent=1, ensure_ascii=False, default=int)
 print(json.dumps({k: out[k] for k in ("categories", "hd_named", "hd_mechanisms", "exclusion", "post_treatment", "safeguards", "safeguards_A", "origin_triggers_A", "burden", "validation")}, ensure_ascii=False, default=int)[:3500])

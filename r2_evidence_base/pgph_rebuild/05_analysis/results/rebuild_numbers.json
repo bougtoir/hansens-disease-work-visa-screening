@@ -642,10 +642,10 @@
   "evidence_rows": 726,
   "criterion": {
    "diagnostic": 458,
-   "administrative_test": 254,
-   "behavioral": 13,
-   "administrative-test": 1
+   "administrative_test": 255,
+   "behavioral": 13
   },
+  "evidence_rows_excluded": 7,
   "provenance": {
    "new_collected": 696,
    "recovered_historical": 30

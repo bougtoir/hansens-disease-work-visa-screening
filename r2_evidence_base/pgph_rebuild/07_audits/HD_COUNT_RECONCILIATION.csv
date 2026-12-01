@@ -12,7 +12,7 @@ J-LBR,2,E-LBR-001;E-LBR-008,diagnostic,S-LBR-006,True,True
 J-MDV,4,E-B4-035;E-B4-036;E-B4-037;E-B4-039,diagnostic,S-B4-MDV-MOH_workpermit_medical_older_pdf;S-B4-MDV-MOH_workpermit_medical_pdf,True,True
 J-MUS,5,E-MUS-001;E-MUS-002;E-MUS-014;E-MUS-015;E-MUS-016,diagnostic,S-MUS-001;S-MUS-005,True,True
 J-MYS,1,E-MYS-006,diagnostic,S-MYS-001,True,True
-J-NAM,1,E-NAM-001,administrative-test,S-NAM-006,True,True
+J-NAM,1,E-NAM-001,administrative_test,S-NAM-006,True,True
 J-OMN,2,E-OMN-006;E-OMN-016,diagnostic,S-ARE-003;S-SAU-001,True,True
 J-QAT,2,E-QAT-006;E-QAT-016,diagnostic,S-ARE-003;S-SAU-001,True,True
 J-RUS,1,B7-E053,diagnostic,B7S-RUS_MoH1079n_pravo_pdf,True,True
